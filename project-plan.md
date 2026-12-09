@@ -74,3 +74,70 @@ What I used them for:
 
 - Compared the permitted enhancement options and their expected scope.
 
+
+## Milestone 2: Progress
+
+Task status:
+
+1. Review the current blog and existing Home.jsx change - Done. The existing code was reviewed before adding the enhancements. Full regression testing remains under task 8.
+2. Write and push the Milestone 1 plan - Done. Commit: 0d65904, "Add final project plan".
+3. Install Markdown packages and implement rendering, preview, and excerpts - Done.
+4. Test and commit Markdown support - Done. Commit: e1dee59.
+5. Add and test the search API - Done. Included in commit 90aaa46.
+6. Add and test the search interface - Done. Included in commit 90aaa46.
+7. Update the plan and submit Milestone 2 - In progress. This progress section is being prepared for submission.
+8. Complete final testing and retest the original blog features - In progress. Initial enhancement checks are complete. A full regression test remains.
+9. Update README and record the demonstration video - Not started.
+10. Complete final documentation, merge, and submit - Not started.
+
+What works now:
+
+- Markdown rendering, shared create/edit preview, and readable post-card excerpts work. Headings, bold, italics, lists, links, code blocks, and tables display correctly. HTML entered in a post remains text. Saved formatting remains after refreshing.
+  Commit: e1dee59, "Add Markdown rendering, live preview, and plain-text excerpts".
+
+- Search matches post titles and bodies regardless of capitalization. The interface includes a clear button, a 300-millisecond typing delay, and an empty-results message. Search controls remain visible while loading, and outdated responses are ignored. Search works for visitors.
+  Commit: 90aaa46, "Add debounced title and body search".
+
+- The frontend production build and server syntax check pass.
+
+Changes to the plan:
+
+- Added a shared MarkdownContent component so the preview and saved post use the same rendering configuration.
+- Added extra excerpt cleanup because remove-markdown left table pipes and separator lines visible.
+- Committed the search backend and frontend together instead of using separate commits.
+- The selected path and enhancements remain unchanged.
+
+Problems:
+
+- The home VPN prevented the backend from connecting to MongoDB Atlas. Turning it off restored the connection.
+- Markdown table syntax remained in post-card excerpts. Additional cleanup removed the table separators and pipes.
+- A downloaded server file contained an error response. The committed file was restored, and the search route was added directly in VS Code.
+
+Remaining work:
+
+- Run the full testing checklists, including punctuation, rapid typing, and search while logged in.
+- Retest registration, login, logout, post creation, editing, deletion, and ownership restrictions after both enhancements.
+- Record the final test results and any known issues.
+- Update README with the enhancements, dependencies, setup instructions, and video link.
+- Record the narrated demonstration.
+- Update AI Usage, push the final changes, merge final-project into main, and submit.
+
+## AI Usage
+
+Tools: ChatGPT.
+
+What I used them for:
+
+- Generated and explained Markdown rendering, preview, styling, and excerpt changes.
+- Generated and explained the search route, query parameters, debounce, and outdated-response handling.
+- Reviewed code, build output, and browser screenshots.
+
+How I checked the result:
+
+I reviewed the changes in VS Code, ran node --check server.js,
+and ran npm --prefix client run build. I tested Markdown in the
+create and edit forms, compared the preview with the saved post,
+refreshed the post, and checked the home-page excerpt. I also
+checked title and body searches, capitalization, empty results,
+and clearing the search while logged out. Full regression testing
+and final test documentation remain.
