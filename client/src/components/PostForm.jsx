@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import MarkdownContent from './MarkdownContent';
 import './PostForm.css';
 
 const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
@@ -87,6 +88,19 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
             <span className="field-error">{errors.body}</span>
           )}
         </div>
+
+        <section className="post-preview-panel" aria-label="Post preview">
+          <h3>Preview</h3>
+
+          {body.trim() ? (
+         <MarkdownContent>{body}</MarkdownContent>
+            ) : (
+         <p className="preview-placeholder">
+           Your formatted post will appear here.
+         </p>
+          )}
+
+          </section>
 
         <div className="form-actions">
           <button

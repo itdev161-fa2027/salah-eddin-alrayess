@@ -1,6 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getPostById, deletePost } from '../services/api';
+import MarkdownContent from '../components/MarkdownContent';
 import { AuthContext } from '../context/authContext';
 import './PostDetail.css';
 
@@ -109,9 +110,7 @@ const PostDetail = () => {
         </div>
 
         <div className="post-detail-body">
-          {post.body.split('\n').map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+          <MarkdownContent>{post.body}</MarkdownContent>
         </div>
 
         {canModify && (
@@ -119,6 +118,7 @@ const PostDetail = () => {
             <button onClick={handleEdit} className="edit-button">
               Edit Post
             </button>
+            
             <button onClick={handleDelete} className="delete-button">
               Delete Post
             </button>
