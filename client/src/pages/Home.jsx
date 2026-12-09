@@ -9,35 +9,46 @@ const Home = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState('');
   const { user } = useContext(AuthContext);
 
+  const searchTerm = search.trim();
+
   useEffect(() => {
+    let ignore = false;
+
     const fetchPosts = async () => {
+      setLoading(true);
+      setError(null);
+
       try {
-        setLoading(true);
-        const data = await getPosts();
-        setPosts(data);
-        setError(null);
+        const data = await getPosts(searchTerm);
+
+        if (!ignore) {
+          setPosts(data);
+        }
       } catch (err) {
-        setError(
-          'Failed to load posts. Make sure the backend server is running.',
-        );
-        console.error(err);
+        if (!ignore) {
+          setError(
+            'Failed to load posts. Make sure the backend server is running.',
+          );
+          console.error(err);
+        }
       } finally {
-        setLoading(false);
+        if (!ignore) {
+          setLoading(false);
+        }
       }
     };
 
-    fetchPosts();
-  }, []);
+    // Wait for typing to pause. Load immediately when search is empty.
+    const timer = setTimeout(fetchPosts, searchTerm ? 300 : 0);
 
-  if (loading) {
-    return <div className="container loading">Loading posts...</div>;
-  }
-
-  if (error) {
-    return <div className="container error">{error}</div>;
-  }
+    return () => {
+      ignore = true;
+      clearTimeout(timer);
+    };
+  }, [searchTerm]);
 
   return (
     <div className="container">
@@ -46,8 +57,8 @@ const Home = () => {
 
         {user ? (
           <Link to="/posts/create" className="create-post-button">
-  Create New Post
-</Link>
+            Create New Post
+          </Link>
         ) : (
           <p className="auth-message">
             <Link to="/login">Login</Link> or{' '}
@@ -56,17 +67,54 @@ const Home = () => {
         )}
       </div>
 
-      {posts.length === 0 ? (
-        <div className="no-posts">
-          <p>No posts yet. Check back later!</p>
+      <div className="post-search">
+        <label htmlFor="post-search">Search posts</label>
+
+        <div className="post-search-controls">
+          <input
+            id="post-search"
+            type="search"
+            placeholder="Search titles or post content..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+
+          <button
+            type="button"
+            className="search-clear-button"
+            onClick={() => setSearch('')}
+            disabled={!search}
+          >
+            Clear
+          </button>
         </div>
-      ) : (
-        <div className="posts-list">
-          {posts.map((post) => (
-            <PostCard key={post._id} post={post} />
-          ))}
-        </div>
-      )}
+      </div>
+
+      <div className="search-results" aria-busy={loading}>
+        {loading ? (
+          <div className="loading" role="status">
+            Loading posts...
+          </div>
+        ) : error ? (
+          <div className="error" role="alert">
+            {error}
+          </div>
+        ) : posts.length === 0 ? (
+          <div className="no-posts" role="status">
+            <p>
+              {searchTerm
+                ? 'No posts match your search.'
+                : 'No posts yet. Check back later!'}
+            </p>
+          </div>
+        ) : (
+          <div className="posts-list">
+            {posts.map((post) => (
+              <PostCard key={post._id} post={post} />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
