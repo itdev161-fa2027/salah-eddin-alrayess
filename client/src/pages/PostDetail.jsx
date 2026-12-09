@@ -118,7 +118,6 @@ const PostDetail = () => {
             <button onClick={handleEdit} className="edit-button">
               Edit Post
             </button>
-            
             <button onClick={handleDelete} className="delete-button">
               Delete Post
             </button>

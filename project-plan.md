@@ -122,6 +122,46 @@ Remaining work:
 - Record the narrated demonstration.
 - Update AI Usage, push the final changes, merge final-project into main, and submit.
 
+## Final: Test Results
+
+### Markdown Support
+
+- Headings, bold, italics, links, and ordered and unordered lists display correctly - Pass.
+- Tables display correctly and code blocks use a monospace font - Pass.
+- The form preview matches the saved post - Pass.
+- Create and edit forms show the preview, and saved formatting survives a refresh - Pass.
+- Raw HTML remains plain text instead of becoming active HTML - Pass.
+- Post-card excerpts are readable without Markdown formatting symbols or table separators - Pass.
+
+### Search
+
+- Results update after typing pauses - Pass.
+- Search matches titles and bodies regardless of capitalization - Pass.
+- Periods and asterisks are treated as literal characters without errors - Pass.
+- Clear restores all posts - Pass.
+- Searches without matches display a message - Pass.
+- Search controls remain visible while results load - Pass.
+- Rapid typing and clearing preserve the latest results - Pass.
+- Search works for visitors and logged-in users - Pass.
+
+### Original Blog Features
+
+- A new user registers, logs out, and logs back in - Pass.
+- A logged-in user creates and edits a post - Pass.
+- Cancelling an edit leaves the saved post unchanged - Pass.
+- Cancelling deletion preserves the post, and confirming deletion removes it - Pass.
+- Another user's post does not show Edit or Delete controls - Pass.
+- A logged-out visitor opening the create page is redirected to Login - Pass.
+
+### Build Checks
+
+- node --check server.js - Pass.
+- npm --prefix client run build - Pass.
+
+Known issues: No functional issues found during the completed browser checks.
+
+Remaining submission work: Add the demonstration video link to README, commit and push the final documentation, merge final-project into main, and submit the repository and video links.
+
 ## AI Usage
 
 Tools: ChatGPT.
@@ -141,3 +181,4 @@ refreshed the post, and checked the home-page excerpt. I also
 checked title and body searches, capitalization, empty results,
 and clearing the search while logged out. Full regression testing
 and final test documentation remain.
+
