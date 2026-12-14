@@ -11,7 +11,7 @@ Path B: Two Medium enhancements.
 
 ### Video Demonstration
 
-VIDEO_LINK_PENDING
+https://drive.google.com/file/d/1xwM4euTrCuTAeJWA1033ZvLIFioN-ZFM/view?usp=share_link
 
 ### Features Added
 
